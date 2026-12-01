@@ -1,5 +1,5 @@
 // Configure these two values in Supabase (see README.md)
-const SUPABASE_URL = 'https://okizmpskikydkmgyhwtr.supabase.co/rest/v1/';
+const SUPABASE_URL = 'https://okizmpskikydkmgyhwtr.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_1ZGDfLtbi7REw22F32aTVw_HRUHK9jC';
 const sb = (SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_')) ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 const questions=[
