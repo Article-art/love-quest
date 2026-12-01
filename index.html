@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Love Quest ♡</title><meta name="theme-color" content="#f7dce8"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="sparkles" aria-hidden="true">♡　✦　♡　✧　♡　✦　♡</div>
+<main class="app">
+  <header><div class="logo">LOVE <span>QUEST</span> <small>♡</small></div><p>A little game for two hearts, miles apart.</p></header>
+  <section id="setup" class="panel">
+    <div class="heart-icon">♡</div><h1>Play together</h1><p class="muted">Pick a nickname, then create a room or join your person.</p>
+    <label>Your nickname<input id="nickname" maxlength="18" placeholder="e.g. Moon" autocomplete="off"></label>
+    <div class="two-buttons"><button id="createBtn" class="primary">Create room ✨</button><button id="joinBtn" class="secondary">Join room</button></div>
+    <label id="codeWrap" class="hidden">Room code<input id="roomCode" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters"></label>
+    <div id="setupMsg" class="message"></div>
+    <div class="note">This is a private room-code game. Use nicknames only.</div>
+  </section>
+  <section id="lobby" class="panel hidden">
+    <div class="pill">ROOM <strong id="roomLabel">------</strong></div><h1>Waiting for your person…</h1>
+    <p class="muted">Send them this room code to join you.</p><div class="room-code" id="bigCode">------</div><button class="secondary" id="copyBtn">Copy room code</button>
+    <div class="players"><div class="player"><span>🌷</span><strong id="p1">Player 1</strong><small>Host</small></div><div class="player"><span>🧸</span><strong id="p2">Waiting…</strong><small>Guest</small></div></div>
+    <div id="lobbyMsg" class="message">The game starts when both players are here.</div><button id="startBtn" class="primary hidden">Start our game 💗</button><button id="leaveBtn" class="text-button">Leave room</button>
+  </section>
+  <section id="game" class="panel hidden">
+    <div class="game-top"><div class="pill" id="roundPill">ROUND 1</div><div class="score"><span id="score1">0</span> — <span id="score2">0</span></div></div>
+    <div class="progress"><div id="progressFill"></div></div><div class="category" id="category">GET TO KNOW YOU</div><h2 id="question">Question goes here</h2>
+    <div id="answerArea"><textarea id="answer" maxlength="160" rows="3" placeholder="Your answer…"></textarea><button id="submitBtn" class="primary">Lock in answer 🔒</button><p class="muted tiny">Your answer stays hidden until both submit.</p></div>
+    <div id="waitingArea" class="hidden waiting"><div class="heart-icon pulse">♡</div><h3>Answer locked!</h3><p>Waiting for your person…</p></div>
+    <div id="revealArea" class="hidden"><div class="answers"><div class="answer-card"><small id="name1">Player 1</small><p id="answer1"></p></div><div class="answer-card"><small id="name2">Player 2</small><p id="answer2"></p></div></div><div id="matchMsg" class="match"></div><button id="nextBtn" class="primary">Next question →</button></div>
+    <button id="quitGame" class="text-button">Leave game</button>
+  </section>
+  <section id="finish" class="panel hidden"><div class="heart-icon">💞</div><h1>Quest complete!</h1><p class="muted">You made it through all the questions.</p><div class="final-score" id="finalScore"></div><h2 id="resultTitle"></h2><p id="resultText"></p><button id="againBtn" class="primary">Play again</button><button id="homeBtn" class="text-button">Back to home</button></section>
+  <footer>Made for two ♡</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
